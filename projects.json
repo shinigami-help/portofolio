@@ -1,0 +1,68 @@
+[
+  {
+    "id": "ringkas-file",
+    "title": "Kompres Gambar & PDF",
+    "category": "web",
+    "mode": "iframe",
+    "badgeText": "LIVE IFRAME",
+    "url": "https://shinigami-help.github.io/ringkas-file/",
+    "displayUrl": "https://shinigami-help.github.io/ringkas-file/",
+    "summary": "Aplikasi web client-side untuk kompresi JPG, PNG, WebP, dan PDF 100% di browser tanpa server. Dilengkapi target ukuran otomatis (100–200 KB), smart palette quantization, dan unduh massal ZIP.",
+    "tags": ["HTML5", "Tailwind CSS", "PDF.js", "UPNG.js", "GitHub Pages"]
+  },
+  {
+    "id": "it-helpdesk",
+    "title": "IT Helpdesk & E-Ticketing",
+    "category": "enterprise",
+    "mode": "sim-helpdesk",
+    "badgeText": "INTERACTIVE UI",
+    "url": "",
+    "displayUrl": "https://helpdesk.internal.local/admin/tickets",
+    "summary": "Sistem pelaporan gangguan IT dengan nomor tiket otomatis (HL-2026-xxx), penugasan teknisi, cetak laporan PDF terfilter, serta notifikasi real-time ke grup Telegram.",
+    "tags": ["Laravel", "MySQL", "Telegram Bot", "DomPDF"]
+  },
+  {
+    "id": "h-inventory",
+    "title": "H-Inventory & Aset",
+    "category": "enterprise",
+    "mode": "sim-inventory",
+    "badgeText": "INTERACTIVE UI",
+    "url": "",
+    "displayUrl": "https://inventory.internal.local/stok-barang",
+    "summary": "Aplikasi inventaris logistik dan perangkat IT berbasis Laravel 12 & Livewire dengan mekanisme pemotongan stok langsung (-1), pemisahan portal admin/staf, dan ekspor Excel.",
+    "tags": ["Laravel 12", "Livewire", "MySQL", "Tailwind CSS"]
+  },
+  {
+    "id": "surveilans-api",
+    "title": "Surveilans Pasien & Integrasi API",
+    "category": "enterprise",
+    "mode": "sim-surveilans",
+    "badgeText": "INTERACTIVE UI",
+    "url": "",
+    "displayUrl": "https://ppi-surveilans.internal.local/rawat-inap",
+    "summary": "Aplikasi pencatatan surveilans klinis terintegrasi REST API data kunjungan pasien rawat inap dan rawat jalan dengan pencarian cepat dan rekapitulasi berkala.",
+    "tags": ["PHP", "SQLite", "REST API", "Tailwind CSS"]
+  },
+  {
+    "id": "bot-emas",
+    "title": "Bot Otomasi Harga Emas",
+    "category": "automation",
+    "mode": "sim-telegram",
+    "badgeText": "INTERACTIVE UI",
+    "url": "",
+    "displayUrl": "telegram://@gold_monitor_id_bot",
+    "summary": "Layanan daemon Node.js yang berjalan 24/7 menggunakan PM2 untuk memantau harga emas harian, mengonversi otomatis ke satuan Emas, Suku, Mayam, dan Dinar, lalu mengirim laporan ke Telegram.",
+    "tags": ["Node.js", "PM2", "node-cron", "Telegram Bot API"]
+  },
+  {
+    "id": "cloud-ai-agent",
+    "title": "Cloud AI Agent - Google ADK",
+    "category": "automation",
+    "mode": "sim-agent",
+    "badgeText": "INTERACTIVE UI",
+    "url": "",
+    "displayUrl": "https://adk-assistant-run.a.run.app/dev-ui",
+    "summary": "Agen AI berbasis Python Agent Development Kit (ADK) yang di-deploy di Google Cloud Run untuk orkestrasi multi-agen dan pencarian informasi terstruktur.",
+    "tags": ["Python", "Google ADK", "Cloud Run", "Gemini API"]
+  }
+]
