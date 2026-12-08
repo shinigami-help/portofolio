@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akmal Syarif — Software Developer & IT Systems Portfolio</title>
+    <meta name="description"
+        content="Portofolio pengembangan aplikasi web, sistem informasi Laravel, integrasi REST API, otomasi bot Telegram, dan Cloud AI Agent oleh Akmal Syarif.">
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #f8fafc;
+        }
+
+        /* Tiga titik kontrol jendela browser bergaya macOS */
+        .browser-dots::before {
+            content: "";
+            display: inline-block;
+            width: 11px;
+            height: 11px;
+            border-radius: 9999px;
+            background: #f87171;
+            box-shadow: 17px 0 0 #fbbf24, 34px 0 0 #34d399;
+        }
+
+        /* Animasi perpindahan layar preview */
+        .fade-panel {
+            animation: fadePanel 0.25s ease-out both;
+        }
+
+        @keyframes fadePanel {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom scrollbar untuk tab horizontal di layar mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="text-slate-800 antialiased selection:bg-indigo-600 selection:text-white">
+
+    <!-- ==================== NAVBAR STICKY ==================== -->
+    <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+            <!-- Logo Inisial & Nama -->
+            <a href="#" class="group flex items-center gap-3">
+                <span
+                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-sm font-black tracking-tight text-white shadow-sm transition group-hover:scale-105">
+                    AS
+                </span>
+                <div>
+                    <span class="block text-sm font-extrabold tracking-tight text-slate-900 sm:text-base">Akmal
+                        Syarif</span>
+                    <span class="hidden text-[11px] font-medium text-slate-500 sm:block">shinigami-help.github.io</span>
+                </div>
+            </a>
+
+            <!-- Menu Navigasi Desktop -->
+            <nav class="hidden items-center gap-7 text-sm font-semibold text-slate-600 md:flex">
+                <a href="#live-showcase" class="transition hover:text-indigo-600">Pratinjau Live</a>
+                <a href="#projects" class="transition hover:text-indigo-600">Katalog Program</a>
+                <a href="#stack" class="transition hover:text-indigo-600">Teknologi</a>
+            </nav>
+
+            <!-- Tombol GitHub -->
+            <a href="https://github.com/shinigami-help" target="_blank" rel="noopener"
+                class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-indigo-600">
+                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span>GitHub</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative overflow-hidden border-b border-slate-200 bg-white">
+        <!-- Dekorasi Latar Halus -->
+        <div class="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-indigo-50 blur-3xl"></div>
+        <div class="pointer-events-none absolute bottom-0 left-10 h-64 w-64 rounded-full bg-emerald-50/70 blur-3xl"></div>
+
+        <div class="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+            <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+                <div class="lg:col-span-8">
+                    <span
+                        class="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs font-bold text-indigo-700">
+                        <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                        Full-Stack Web · Systems Integration · Automation &amp; AI
+                    </span>
+
+                    <h1
+                        class="mt-5 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.15]">
+                        Membangun Sistem Operasional &amp; Aplikasi Web yang
+                        <span class="text-indigo-600">Cepat, Ringan, dan Praktis.</span>
+                    </h1>
+
+                    <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                        Berfokus pada pengembangan aplikasi berbasis <strong>Laravel 12, PHP, Tailwind CSS, dan
+                            MySQL/SQLite</strong>, integrasi REST API layanan kesehatan, utilitas pemrosesan file
+                        100% di browser, bot otomasi <strong>Node.js/PM2</strong>, hingga <strong>AI Agent di Google
+                            Cloud Run</strong>.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap items-center gap-3">
+                        <a href="#live-showcase"
+                            class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-indigo-600/20 transition hover:bg-indigo-700">
+                            <span>Coba Program Live</span>
+                            <span aria-hidden="true">↓</span>
+                        </a>
+                        <a href="#projects"
+                            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50">
+                            <span>Lihat Katalog</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Metrik Singkat -->
+                <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-4">
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-5">
+                        <p class="text-2xl font-black text-indigo-600">6+</p>
+                        <p class="mt-1 text-xs font-bold text-slate-800">Sistem Produksi</p>
+                        <p class="mt-0.5 text-[11px] text-slate-500">Web, API, Bot &amp; Cloud AI</p>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-5">
+                        <p class="text-2xl font-black text-emerald-600">100%</p>
+                        <p class="mt-1 text-xs font-bold text-slate-800">Client-Side Ready</p>
+                        <p class="mt-0.5 text-[11px] text-slate-500">Pemrosesan file tanpa server</p>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-5">
+                        <p class="text-2xl font-black text-slate-900">24/7</p>
+                        <p class="mt-1 text-xs font-bold text-slate-800">Daemon &amp; Notifikasi</p>
+                        <p class="mt-0.5 text-[11px] text-slate-500">PM2 &amp; Telegram Bot API</p>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-5">
+                        <p class="text-2xl font-black text-violet-600">ADK</p>
+                        <p class="mt-1 text-xs font-bold text-slate-800">Multi-Agent AI</p>
+                        <p class="mt-0.5 text-[11px] text-slate-500">Python &amp; Google Cloud Run</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRATINJAU LANGSUNG PROGRAM ==================== -->
+    <section id="live-showcase" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Interactive Browser
+                    Showcase</span>
+                <h2 class="mt-1 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">Pratinjau Langsung
+                    Program</h2>
+                <p class="mt-1 text-sm text-slate-500">Pilih program di bawah untuk mencoba aplikasi secara langsung
+                    atau berinteraksi dengan simulasi antarmukanya.</p>
+            </div>
+
+            <!-- Pengalih Ukuran Layar Desktop vs Mobile 390px -->
+            <div class="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 shadow-sm">
+                <button id="btn-desktop" type="button"
+                    class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-bold text-white transition">
+                    Desktop
+                </button>
+                <button id="btn-mobile" type="button"
+                    class="rounded-lg px-3.5 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-100">
+                    Mobile 390px
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab Pemilih 6 Program -->
+        <div id="showcase-tabs" class="no-scrollbar mb-4 flex gap-2 overflow-x-auto pb-1"></div>
+
+        <!-- Bingkai Jendela Browser Modern -->
+        <div class="overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-xl shadow-slate-200/70">
+            <!-- Toolbar Atas Browser -->
+            <div class="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-100 px-4 py-3">
+                <span class="browser-dots w-12 shrink-0" aria-hidden="true"></span>
+
+                <!-- Tombol Reload -->
+                <button id="btn-reload" type="button" title="Muat ulang pratinjau"
+                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:border-indigo-300 hover:text-indigo-600">
+                    ↻
+                </button>
+
+                <!-- Kolom Alamat URL Dinamis -->
+                <div
+                    class="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs">
+                    <span id="url-lock" class="font-bold text-emerald-600">🔒</span>
+                    <span id="browser-url"
+                        class="truncate font-mono text-slate-600">https://shinigami-help.github.io/ringkas-file/</span>
+                </div>
+
+                <!-- Tombol Buka Tab Baru -->
+                <a id="browser-external" href="https://shinigami-help.github.io/ringkas-file/" target="_blank"
+                    rel="noopener"
+                    class="shrink-0 rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-indigo-700">
+                    Buka Tab Baru ↗
+                </a>
+            </div>
+
+            <!-- Kanvas Viewport Browser -->
+            <div class="flex justify-center bg-slate-200/70 p-2 sm:p-5">
+                <div id="viewport-wrapper"
+                    class="w-full overflow-hidden rounded-xl border border-slate-300/80 bg-white shadow-md transition-all duration-300">
+
+                    <!-- 1. Mode Live Iframe -->
+                    <iframe id="live-frame" src="https://shinigami-help.github.io/ringkas-file/"
+                        title="Live Preview Aplikasi" class="h-[560px] w-full border-0" loading="lazy"></iframe>
+
+                    <!-- 2. Mode Simulasi UI Interaktif (Untuk Aplikasi Laravel, PHP, Telegram Bot, Cloud AI) -->
+                    <div id="interactive-ui-box" class="hidden min-h-[540px] bg-slate-50"></div>
+                </div>
+            </div>
+
+            <!-- Bar Info Bawah Bingkai -->
+            <div class="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 bg-white px-5 py-4">
+                <div class="max-w-2xl">
+                    <div class="flex items-center gap-2">
+                        <h3 id="showcase-title" class="text-base font-extrabold text-slate-900">Kompres Gambar &amp; PDF</h3>
+                        <span id="showcase-mode-badge"
+                            class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-black text-emerald-800">LIVE
+                            APP</span>
+                    </div>
+                    <p id="showcase-desc" class="mt-1 text-xs leading-relaxed text-slate-600"></p>
+                </div>
+                <div id="showcase-tags" class="flex flex-wrap gap-1.5"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KATALOG PROGRAM ==================== -->
+    <section id="projects" class="border-t border-slate-200 bg-white py-14 sm:py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Portfolio
+                        Catalog</span>
+                    <h2 class="mt-1 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">Katalog Sistem &amp;
+                        Aplikasi</h2>
+                    <p class="mt-1 text-sm text-slate-500">Klik tombol pada setiap kartu untuk memuat antarmuka program
+                        ke jendela pratinjau di atas.</p>
+                </div>
+
+                <!-- Filter Kategori -->
+                <div id="category-filters" class="flex flex-wrap gap-2">
+                    <button type="button" data-cat="all"
+                        class="cat-btn rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-sm">
+                        Semua
+                    </button>
+                    <button type="button" data-cat="web"
+                        class="cat-btn rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100">
+                        Web &amp; Frontend
+                    </button>
+                    <button type="button" data-cat="enterprise"
+                        class="cat-btn rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100">
+                        Laravel &amp; Sistem
+                    </button>
+                    <button type="button" data-cat="automation"
+                        class="cat-btn rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100">
+                        Bot &amp; AI
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Proyek -->
+            <div id="project-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
+    </section>
+
+    <!-- ==================== TECH STACK ==================== -->
+    <section id="stack" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+        <div class="mb-7">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Tech Ecosystem</span>
+            <h2 class="mt-1 text-2xl font-black tracking-tight text-slate-900">Teknologi &amp; Ekosistem Pengembangan</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-300">
+                <div
+                    class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-base font-black text-indigo-600">
+                    &lt;/&gt;
+                </div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Backend &amp; Web</p>
+                <p class="mt-2 text-sm font-bold text-slate-900">PHP, Laravel 12, Livewire</p>
+                <p class="mt-1 text-xs leading-relaxed text-slate-500">Tailwind CSS, Alpine.js, Vanilla JS ES6+, dan
+                    arsitektur MVC modular.</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-emerald-300">
+                <div
+                    class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-base font-black text-emerald-600">
+                    DB
+                </div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Database &amp; API</p>
+                <p class="mt-2 text-sm font-bold text-slate-900">MySQL, MariaDB, SQLite</p>
+                <p class="mt-1 text-xs leading-relaxed text-slate-500">Integrasi REST API SIMRS/Klinis, JSON payload, dan
+                    ekspor laporan PDF/Excel.</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-amber-300">
+                <div
+                    class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-base font-black text-amber-600">
+                    ⚡
+                </div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Otomasi &amp; Bot</p>
+                <p class="mt-2 text-sm font-bold text-slate-900">Node.js, PM2, Telegram API</p>
+                <p class="mt-1 text-xs leading-relaxed text-slate-500">Penjadwalan cron 24/7, webhook notifikasi grup,
+                    dan scraping data berkala.</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-violet-300">
+                <div
+                    class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-base font-black text-violet-600">
+                    AI
+                </div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-violet-600">Cloud &amp; AI</p>
+                <p class="mt-2 text-sm font-bold text-slate-900">Google Cloud Run &amp; Python ADK</p>
+                <p class="mt-1 text-xs leading-relaxed text-slate-500">Orkestrasi multi-agen AI, Gemini API, dan
+                    deployment statis GitHub Pages.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-slate-200 bg-white py-8">
+        <div
+            class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
+            <p class="text-xs font-semibold text-slate-600">© 2026 Akmal Syarif · Hak Cipta Dilindungi</p>
+            <p class="text-xs text-slate-400">Dihosting di GitHub Pages · Dibangun dengan HTML5 &amp; Tailwind CSS</p>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPT INTERAKTIF ==================== -->
+    <script>
+        (() => {
+            "use strict";
+
+            const $ = (id) => document.getElementById(id);
+
+            /* ------------ DATA 6 PROGRAM UTAMA ------------ */
+            const PROJECTS = [
+                {
+                    id: "ringkas-file",
+                    title: "Kompres Gambar & PDF",
+                    category: "web",
+                    mode: "iframe",
+                    badgeText: "LIVE IFRAME",
+                    url: "https://shinigami-help.github.io/ringkas-file/",
+                    displayUrl: "https://shinigami-help.github.io/ringkas-file/",
+                    summary: "Aplikasi web client-side untuk kompresi JPG, PNG, WebP, dan PDF 100% di browser tanpa server. Dilengkapi target ukuran otomatis (100–200 KB), smart palette quantization, dan unduh massal ZIP.",
+                    tags: ["HTML5", "Tailwind CSS", "PDF.js", "UPNG.js", "GitHub Pages"]
+                },
+                {
+                    id: "it-helpdesk",
+                    title: "IT Helpdesk & E-Ticketing",
+                    category: "enterprise",
+                    mode: "sim-helpdesk",
+                    badgeText: "INTERACTIVE UI",
+                    url: "",
+                    displayUrl: "https://helpdesk.internal.local/admin/tickets",
+                    summary: "Sistem pelaporan gangguan IT dengan nomor tiket otomatis (HL-2026-xxx), penugasan teknisi, cetak laporan PDF terfilter, serta notifikasi real-time ke grup Telegram.",
+                    tags: ["Laravel", "MySQL", "Telegram Bot", "DomPDF"]
+                },
+                {
+                    id: "h-inventory",
+                    title: "H-Inventory & Aset",
+                    category: "enterprise",
+                    mode: "sim-inventory",
+                    badgeText: "INTERACTIVE UI",
+                    url: "",
+                    displayUrl: "https://inventory.internal.local/stok-barang",
+                    summary: "Aplikasi inventaris logistik dan perangkat IT berbasis Laravel 12 & Livewire dengan mekanisme pemotongan stok langsung (-1), pemisahan portal admin/staf, dan ekspor Excel.",
+                    tags: ["Laravel 12", "Livewire", "MySQL", "Tailwind CSS"]
+                },
+                {
+                    id: "surveilans-api",
+                    title: "Surveilans Pasien & Integrasi API",
+                    category: "enterprise",
+                    mode: "sim-surveilans",
+                    badgeText: "INTERACTIVE UI",
+                    url: "",
+                    displayUrl: "https://ppi-surveilans.internal.local/rawat-inap",
+                    summary: "Aplikasi pencatatan surveilans klinis terintegrasi REST API data kunjungan pasien rawat inap dan rawat jalan dengan pencarian cepat dan rekapitulasi berkala.",
+                    tags: ["PHP", "SQLite", "REST API", "Tailwind CSS"]
+                },
+                {
+                    id: "bot-emas",
+                    title: "Bot Otomasi Harga Emas",
+                    category: "automation",
+                    mode: "sim-telegram",
+                    badgeText: "INTERACTIVE UI",
+                    url: "",
+                    displayUrl: "telegram://@gold_monitor_id_bot",
+                    summary: "Layanan daemon Node.js yang berjalan 24/7 menggunakan PM2 untuk memantau harga emas harian, mengonversi otomatis ke satuan Emas, Suku, Mayam, dan Dinar, lalu mengirim laporan ke Telegram.",
+                    tags: ["Node.js", "PM2", "node-cron", "Telegram Bot API"]
+                },
+                {
+                    id: "cloud-ai-agent",
+                    title: "Cloud AI Agent - Google ADK",
+                    category: "automation",
+                    mode: "sim-agent",
+                    badgeText: "INTERACTIVE UI",
+                    url: "",
+                    displayUrl: "https://adk-assistant-run.a.run.app/dev-ui",
+                    summary: "Agen AI berbasis Python Agent Development Kit (ADK) yang di-deploy di Google Cloud Run untuk orkestrasi multi-agen dan pencarian informasi terstruktur.",
+                    tags: ["Python", "Google ADK", "Cloud Run", "Gemini API"]
+                }
+            ];
+
+            /* ------------ STATE SIMULASI INTERAKTIF ------------ */
+            const simState = {
+                helpdeskFilter: "all",
+                tickets: [
+                    { code: "HL-2026-104", unit: "Poli Rawat Jalan", issue: "Printer thermal antrean macet", tech: "Akmal S.", status: "Selesai", time: "10 mnt lalu" },
+                    { code: "HL-2026-105", unit: "IGD Lantai 1", issue: "Koneksi LAN komputer pendaftaran putus", tech: "Akmal S.", status: "Proses", time: "24 mnt lalu" },
+                    { code: "HL-2026-106", unit: "Farmasi Pusat", issue: "Reset password akun SIMRS staf baru", tech: "Rizki P.", status: "Baru", time: "41 mnt lalu" },
+                    { code: "HL-2026-107", unit: "Laboratorium", issue: "Kalibrasi barcode scanner sampel", tech: "Akmal S.", status: "Selesai", time: "1 jam lalu" }
+                ],
+                inventory: [
+                    { sku: "INV-MED-01", name: "Kertas Thermal Antrean 80mm", category: "Logistik IT", stock: 42, unit: "Roll" },
+                    { sku: "INV-NET-04", name: "Konektor RJ45 Cat6 (Box)", category: "Jaringan", stock: 15, unit: "Box" },
+                    { sku: "INV-HW-09", name: "Mouse Optical USB Standard", category: "Perangkat", stock: 8, unit: "Unit" },
+                    { sku: "INV-INK-02", name: "Tinta Epson 003 Black Original", category: "Consumable", stock: 4, unit: "Botol" }
+                ],
+                goldLogs: [
+                    {
+                        time: "08:00 WIB · Jadwal Otomatis 12 Jam",
+                        gram: "Rp 1.685.000",
+                        emas: "Rp 4.212.500",
+                        suku: "Rp 11.289.500",
+                        mayam: "Rp 5.611.050",
+                        dinar: "Rp 7.161.250"
+                    }
+                ],
+                agentMessages: [
+                    { role: "agent", text: "Halo! Saya Cloud AI Agent berbasis Google ADK di Cloud Run. Pilih pertanyaan cepat di bawah untuk menguji alur kerja agen." }
+                ]
+            };
+
+            let activeProject = PROJECTS[0];
+            let activeCategory = "all";
+
+            /* ------------ RENDER SIMULASI UI PER PROGRAM ------------ */
+
+            // 1. Simulasi IT Helpdesk & E-Ticketing
+            function renderHelpdeskSim(container) {
+                const filtered = simState.helpdeskFilter === "all"
+                    ? simState.tickets
+                    : simState.tickets.filter((t) => t.status === simState.helpdeskFilter);
+
+                const badgeStyle = (st) => {
+                    if (st === "Selesai") return "bg-emerald-100 text-emerald-800";
+                    if (st === "Proses") return "bg-amber-100 text-amber-800";
+                    return "bg-indigo-100 text-indigo-800";
+                };
+
+                container.innerHTML = `
+                <div class="fade-panel p-4 sm:p-6">
+                    <!-- Header Aplikasi -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                        <div>
+                            <h4 class="text-base font-extrabold text-slate-900">Dashboard IT Helpdesk &amp; E-Ticketing</h4>
+                            <p class="text-xs text-slate-500">Laravel + MySQL · Sinkronisasi Webhook Grup Telegram</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-700">
+                            <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-500"></span>
+                            Telegram Bot Terhubung
+                        </span>
+                    </div>
+
+                    <!-- Kartu Statistik -->
+                    <div class="mt-4 grid grid-cols-3 gap-3">
+                        <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+                            <p class="text-[11px] font-semibold text-slate-500">Total Tiket Hari Ini</p>
+                            <p class="mt-1 text-xl font-black text-slate-900">18</p>
+                        </div>
+                        <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+                            <p class="text-[11px] font-semibold text-slate-500">Sedang Ditangani</p>
+                            <p class="mt-1 text-xl font-black text-amber-600">3</p>
+                        </div>
+                        <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+                            <p class="text-[11px] font-semibold text-slate-500">Selesai (SLA 96%)</p>
+                            <p class="mt-1 text-xl font-black text-emerald-600">15</p>
+                        </div>
+                    </div>
+
+                    <!-- Filter Status Interaktif -->
+                    <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${["all", "Baru", "Proses", "Selesai"].map((st) => `
+                                <button type="button" data-hd-filter="${st}"
+                                    class="rounded-lg px-3 py-1.5 text-xs font-bold transition ${simState.helpdeskFilter === st
+                                        ? "bg-indigo-600 text-white"
+                                        : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"}">
+                                    ${st === "all" ? "Semua Tiket" : st}
+                                </button>
+                            `).join("")}
+                        </div>
+                        <span class="text-[11px] font-semibold text-slate-400">Klik tombol filter untuk menyaring tabel</span>
+                    </div>
+
+                    <!-- Tabel Tiket -->
+                    <div class="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                        <table class="w-full text-left text-xs">
+                            <thead class="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase text-slate-500">
+                                <tr>
+                                    <th class="px-3.5 py-2.5">Kode Tiket</th>
+                                    <th class="px-3.5 py-2.5">Unit / Ruangan</th>
+                                    <th class="px-3.5 py-2.5">Keluhan</th>
+                                    <th class="px-3.5 py-2.5">Teknisi</th>
+                                    <th class="px-3.5 py-2.5">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${filtered.map((t) => `
+                                    <tr class="hover:bg-slate-50/80">
+                                        <td class="whitespace-nowrap px-3.5 py-2.5 font-mono font-bold text-indigo-600">${t.code}</td>
+                                        <td class="whitespace-nowrap px-3.5 py-2.5 font-semibold text-slate-800">${t.unit}</td>
+                                        <td class="px-3.5 py-2.5 text-slate-600">${t.issue}</td>
+                                        <td class="whitespace-nowrap px-3.5 py-2.5 text-slate-600">${t.tech}</td>
+                                        <td class="whitespace-nowrap px-3.5 py-2.5">
+                                            <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold ${badgeStyle(t.status)}">${t.status}</span>
+                                        </td>
+                                    </tr>
+                                `).join("")}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>`;
+
+                container.querySelectorAll("[data-hd-filter]").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        simState.helpdeskFilter = btn.dataset.hdFilter;
+                        renderHelpdeskSim(container);
+                    });
+                });
+            }
+
+            // 2. Simulasi H-Inventory & Aset (Pemotongan Stok Langsung -1)
+            function renderInventorySim(container) {
+                container.innerHTML = `
+                <div class="fade-panel p-4 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                        <div>
+                            <h4 class="text-base font-extrabold text-slate-900">H-Inventory — Manajemen Stok &amp; Aset</h4>
+                            <p class="text-xs text-slate-500">Laravel 12 + Livewire · Pemotongan Stok Real-Time Tanpa Reload</p>
+                        </div>
+                        <button type="button" id="inv-reset"
+                            class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100">
+                            Reset Stok Demo
+                        </button>
+                    </div>
+
+                    <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                        <table class="w-full text-left text-xs">
+                            <thead class="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase text-slate-500">
+                                <tr>
+                                    <th class="px-3.5 py-2.5">Kode SKU</th>
+                                    <th class="px-3.5 py-2.5">Nama Barang</th>
+                                    <th class="px-3.5 py-2.5">Kategori</th>
+                                    <th class="px-3.5 py-2.5">Sisa Stok</th>
+                                    <th class="px-3.5 py-2.5 text-right">Aksi Cepat</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${simState.inventory.map((item, idx) => {
+                                    const lowStock = item.stock <= 5;
+                                    return `
+                                    <tr class="hover:bg-slate-50/80">
+                                        <td class="whitespace-nowrap px-3.5 py-3 font-mono font-bold text-slate-700">${item.sku}</td>
+                                        <td class="px-3.5 py-3 font-semibold text-slate-900">${item.name}</td>
+                                        <td class="whitespace-nowrap px-3.5 py-3 text-slate-500">${item.category}</td>
+                                        <td class="whitespace-nowrap px-3.5 py-3">
+                                            <span class="rounded-lg px-2.5 py-1 font-mono font-extrabold ${lowStock ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-800"}">
+                                                ${item.stock} ${item.unit}
+                                            </span>
+                                        </td>
+                                        <td class="whitespace-nowrap px-3.5 py-3 text-right">
+                                            <button type="button" data-deduct="${idx}" ${item.stock === 0 ? "disabled" : ""}
+                                                class="rounded-lg bg-indigo-600 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40">
+                                                Ambil (-1)
+                                            </button>
+                                        </td>
+                                    </tr>`;
+                                }).join("")}
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="mt-3 text-[11px] text-slate-500">💡 Klik tombol <strong>Ambil (-1)</strong> untuk mencoba simulasi transaksi keluar barang secara reaktif.</p>
+                </div>`;
+
+                container.querySelectorAll("[data-deduct]").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const i = Number(btn.dataset.deduct);
+                        if (simState.inventory[i].stock > 0) {
+                            simState.inventory[i].stock -= 1;
+                            renderInventorySim(container);
+                        }
+                    });
+                });
+
+                $("inv-reset").addEventListener("click", () => {
+                    simState.inventory[0].stock = 42;
+                    simState.inventory[1].stock = 15;
+                    simState.inventory[2].stock = 8;
+                    simState.inventory[3].stock = 4;
+                    renderInventorySim(container);
+                });
+            }
+
+            // 3. Simulasi Surveilans Pasien & Integrasi API
+            function renderSurveilansSim(container) {
+                const patients = [
+                    { rm: "00-48-21", name: "Ny. S*** A***", ward: "Bougenville / Bed 04", device: "IVL (Infus)", day: "Hari ke-3", status: "Terpantau" },
+                    { rm: "00-49-10", name: "Tn. R*** H***", ward: "ICU / Bed 02", device: "UC (Kateter) + Ventilator", day: "Hari ke-5", status: "Evaluasi" },
+                    { rm: "00-51-04", name: "An. F*** M***", ward: "Anak / Bed 07", device: "IVL (Infus)", day: "Hari ke-2", status: "Terpantau" }
+                ];
+
+                container.innerHTML = `
+                <div class="fade-panel p-4 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                        <div>
+                            <h4 class="text-base font-extrabold text-slate-900">Sistem Surveilans Klinis &amp; Integrasi REST API</h4>
+                            <p class="text-xs text-slate-500">PHP + Tailwind CSS + SQLite · Sinkronisasi Data Kunjungan Otomatis</p>
+                        </div>
+                        <span class="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1 font-mono text-[11px] font-bold text-indigo-700">
+                            API Status: 200 OK (142 ms)
+                        </span>
+                    </div>
+
+                    <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                        <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+                            <p class="text-[11px] text-slate-500">Pasien Rawat Inap Aktif</p>
+                            <p class="mt-1 text-xl font-black text-slate-900">64 Pasien</p>
+                        </div>
+                        <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+                            <p class="text-[11px] text-slate-500">Terpasang Alat Invasif</p>
+                            <p class="mt-1 text-xl font-black text-indigo-600">29 Pasien</p>
+                        </div>
+                        <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+                            <p class="text-[11px] text-slate-500">Kepatuhan Bundle PPI</p>
+                            <p class="mt-1 text-xl font-black text-emerald-600">98.4%</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                        <table class="w-full text-left text-xs">
+                            <thead class="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase text-slate-500">
+                                <tr>
+                                    <th class="px-3.5 py-2.5">No. RM</th>
+                                    <th class="px-3.5 py-2.5">Pasien (Anonim)</th>
+                                    <th class="px-3.5 py-2.5">Ruangan</th>
+                                    <th class="px-3.5 py-2.5">Tindakan / Alat</th>
+                                    <th class="px-3.5 py-2.5">Durasi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${patients.map((p) => `
+                                    <tr>
+                                        <td class="whitespace-nowrap px-3.5 py-2.5 font-mono font-bold text-slate-700">${p.rm}</td>
+                                        <td class="whitespace-nowrap px-3.5 py-2.5 font-semibold text-slate-900">${p.name}</td>
+                                        <td class="whitespace-nowrap px-3.5 py-2.5 text-slate-600">${p.ward}</td>
+                                        <td class="whitespace-nowrap px-3.5 py-2.5 font-medium text-indigo-700">${p.device}</td>
+                                        <td class="whitespace-nowrap px-3.5 py-2.5 text-slate-600">${p.day}</td>
+                                    </tr>
+                                `).join("")}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>`;
+            }
+
+            // 4. Simulasi Bot Otomasi Harga Emas (Telegram UI)
+            function renderTelegramSim(container) {
+                container.innerHTML = `
+                <div class="fade-panel flex flex-col bg-[#e6ebee]">
+                    <!-- Header Chat Telegram -->
+                    <div class="flex items-center justify-between bg-[#2481cc] px-4 py-3 text-white">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-9 w-9 items-center justify-center rounded-full bg-amber-400 text-sm font-black text-slate-900">
+                                Au
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold">Gold Price Monitor Bot</p>
+                                <p class="text-[11px] text-sky-100">bot · aktif 24/7 via PM2 daemon</p>
+                            </div>
+                        </div>
+                        <button type="button" id="btn-trigger-bot"
+                            class="rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-[#2481cc] shadow-sm transition hover:bg-sky-50">
+                            Simulasi Kirim Laporan
+                        </button>
+                    </div>
+
+                    <!-- Isi Pesan Chat -->
+                    <div class="max-h-[450px] space-y-3 overflow-y-auto p-4 sm:p-6">
+                        ${simState.goldLogs.map((log) => `
+                            <div class="max-w-md rounded-2xl rounded-tl-sm bg-white p-4 text-xs leading-relaxed text-slate-800 shadow-sm">
+                                <p class="font-extrabold text-amber-700">📊 LAPORAN HARGA EMAS &amp; KONVERSI LOKAL</p>
+                                <p class="mt-0.5 text-[11px] text-slate-400">${log.time}</p>
+                                <div class="mt-3 space-y-1.5 border-y border-slate-100 py-2.5 font-mono text-[11px]">
+                                    <p>• 1 Gram (24K) : <strong>${log.gram}</strong></p>
+                                    <p>• 1 Emas (2.5g) : <strong>${log.emas}</strong></p>
+                                    <p>• 1 Suku (6.7g) : <strong>${log.suku}</strong></p>
+                                    <p>• 1 Mayam (3.33g): <strong>${log.mayam}</strong></p>
+                                    <p>• 1 Dinar (4.25g): <strong>${log.dinar}</strong></p>
+                                </div>
+                                <p class="mt-2 text-[11px] text-emerald-700">✓ Terkirim otomatis oleh Node.js Cron Worker</p>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>`;
+
+                $("btn-trigger-bot").addEventListener("click", () => {
+                    const now = new Date();
+                    const timeStr = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB · Pemicu Manual Demo";
+                    simState.goldLogs.push({
+                        time: timeStr,
+                        gram: "Rp 1.688.000",
+                        emas: "Rp 4.220.000",
+                        suku: "Rp 11.309.600",
+                        mayam: "Rp 5.621.040",
+                        dinar: "Rp 7.174.000"
+                    });
+                    renderTelegramSim(container);
+                });
+            }
+
+            // 5. Simulasi Cloud AI Agent (Google ADK)
+            function renderAgentSim(container) {
+                const quickPrompts = [
+                    {
+                        q: "Bagaimana alur orkestrasi multi-agen di ADK?",
+                        a: "Root Agent menerima kueri pengguna, mendelegasikan pencarian fakta ke Research Sub-Agent (dengan tool Google Search), lalu menyusun jawaban terstruktur sebelum dikirim ke antarmuka web Cloud Run."
+                    },
+                    {
+                        q: "Mengapa memilih Google Cloud Run untuk deployment?",
+                        a: "Cloud Run menjalankan container Python ADK secara serverless dengan auto-scaling dari nol instance, sehingga hemat biaya saat idle namun responsif ketika menerima trafik tinggi."
+                    }
+                ];
+
+                container.innerHTML = `
+                <div class="fade-panel flex flex-col bg-white p-4 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3.5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-600 text-xs font-black text-white">ADK</span>
+                            <div>
+                                <h4 class="text-sm font-extrabold text-slate-900">Google ADK Multi-Agent Web UI</h4>
+                                <p class="text-[11px] text-slate-500">Python · Agent Development Kit · Cloud Run Container</p>
+                            </div>
+                        </div>
+                        <span class="rounded-full bg-violet-50 px-2.5 py-1 text-[11px] font-bold text-violet-700">Model: Gemini</span>
+                    </div>
+
+                    <!-- Riwayat Percakapan -->
+                    <div class="my-4 max-h-[300px] space-y-3 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-4">
+                        ${simState.agentMessages.map((m) => `
+                            <div class="flex ${m.role === "user" ? "justify-end" : "justify-start"}">
+                                <div class="max-w-lg rounded-2xl px-4 py-2.5 text-xs leading-relaxed ${m.role === "user"
+                                    ? "bg-indigo-600 text-white"
+                                    : "border border-slate-200 bg-white text-slate-800 shadow-sm"}">
+                                    ${m.text}
+                                </div>
+                            </div>
+                        `).join("")}
+                    </div>
+
+                    <!-- Chip Pertanyaan Cepat -->
+                    <div>
+                        <p class="mb-2 text-[11px] font-bold text-slate-500">Klik pertanyaan cepat untuk menguji simulasi agen:</p>
+                        <div class="flex flex-wrap gap-2">
+                            ${quickPrompts.map((item, idx) => `
+                                <button type="button" data-ask="${idx}"
+                                    class="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-left text-xs font-semibold text-indigo-800 transition hover:bg-indigo-100">
+                                    ${item.q}
+                                </button>
+                            `).join("")}
+                        </div>
+                    </div>
+                </div>`;
+
+                container.querySelectorAll("[data-ask]").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const chosen = quickPrompts[Number(btn.dataset.ask)];
+                        simState.agentMessages.push({ role: "user", text: chosen.q });
+                        simState.agentMessages.push({ role: "agent", text: chosen.a });
+                        renderAgentSim(container);
+                    });
+                });
+            }
+
+            /* ------------ PENGENDALI SHOWCASE & KATALOG ------------ */
+
+            function selectProject(projectId) {
+                const project = PROJECTS.find((p) => p.id === projectId);
+                if (!project) return;
+                activeProject = project;
+
+                $("browser-url").textContent = project.displayUrl;
+                $("showcase-title").textContent = project.title;
+                $("showcase-desc").textContent = project.summary;
+                $("showcase-mode-badge").textContent = project.badgeText;
+
+                $("showcase-mode-badge").className = project.mode === "iframe"
+                    ? "rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-black text-emerald-800"
+                    : "rounded-full bg-indigo-100 px-2.5 py-0.5 text-[10px] font-black text-indigo-800";
+
+                $("showcase-tags").innerHTML = project.tags
+                    .map((tag) => `<span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">${tag}</span>`)
+                    .join("");
+
+                const extBtn = $("browser-external");
+                if (project.url) {
+                    extBtn.href = project.url;
+                    extBtn.classList.remove("hidden");
+                } else {
+                    extBtn.classList.add("hidden");
+                }
+
+                const iframe = $("live-frame");
+                const simBox = $("interactive-ui-box");
+
+                if (project.mode === "iframe" && project.url) {
+                    if (iframe.getAttribute("src") !== project.url) {
+                        iframe.src = project.url;
+                    }
+                    iframe.classList.remove("hidden");
+                    simBox.classList.add("hidden");
+                } else {
+                    iframe.classList.add("hidden");
+                    simBox.classList.remove("hidden");
+
+                    if (project.mode === "sim-helpdesk") renderHelpdeskSim(simBox);
+                    else if (project.mode === "sim-inventory") renderInventorySim(simBox);
+                    else if (project.mode === "sim-surveilans") renderSurveilansSim(simBox);
+                    else if (project.mode === "sim-telegram") renderTelegramSim(simBox);
+                    else if (project.mode === "sim-agent") renderAgentSim(simBox);
+                }
+
+                renderTabs();
+            }
+
+            function renderTabs() {
+                $("showcase-tabs").innerHTML = PROJECTS.map((p) => {
+                    const isSelected = p.id === activeProject.id;
+                    const dot = p.mode === "iframe"
+                        ? `<span class="h-2 w-2 rounded-full bg-emerald-400"></span>`
+                        : "";
+                    return `
+                    <button type="button" data-tab="${p.id}"
+                        class="inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${isSelected
+                            ? "border-indigo-600 bg-indigo-600 text-white shadow-sm"
+                            : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-indigo-600"}">
+                        ${dot}
+                        <span>${p.title}</span>
+                    </button>`;
+                }).join("");
+
+                $("showcase-tabs").querySelectorAll("[data-tab]").forEach((btn) => {
+                    btn.addEventListener("click", () => selectProject(btn.dataset.tab));
+                });
+            }
+
+            function renderGrid() {
+                const list = activeCategory === "all"
+                    ? PROJECTS
+                    : PROJECTS.filter((p) => p.category === activeCategory);
+
+                const categoryLabel = {
+                    web: "Web & Frontend",
+                    enterprise: "Laravel & Sistem",
+                    automation: "Bot & AI"
+                };
+
+                $("project-grid").innerHTML = list.map((p) => {
+                    const isLive = p.mode === "iframe";
+                    const pill = isLive
+                        ? `<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Live App</span>`
+                        : `<span class="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700">Interactive UI</span>`;
+
+                    return `
+                    <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/60 p-5 transition hover:-translate-y-0.5 hover:border-indigo-300 hover:bg-white hover:shadow-lg hover:shadow-slate-200/60">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                ${pill}
+                                <span class="text-[11px] font-bold text-slate-400">${categoryLabel[p.category] || p.category}</span>
+                            </div>
+                            <h3 class="mt-3.5 text-lg font-extrabold text-slate-900">${p.title}</h3>
+                            <p class="mt-2 text-xs leading-relaxed text-slate-600">${p.summary}</p>
+                        </div>
+
+                        <div class="mt-5">
+                            <div class="mb-4 flex flex-wrap gap-1.5">
+                                ${p.tags.map((t) => `<span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-600">${t}</span>`).join("")}
+                            </div>
+                            <button type="button" data-preview="${p.id}"
+                                class="w-full rounded-xl bg-slate-900 py-2.5 text-xs font-bold text-white transition hover:bg-indigo-600">
+                                Tampilkan di Preview ↑
+                            </button>
+                        </div>
+                    </article>`;
+                }).join("");
+
+                $("project-grid").querySelectorAll("[data-preview]").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        selectProject(btn.dataset.preview);
+                        $("live-showcase").scrollIntoView({ behavior: "smooth" });
+                    });
+                });
+            }
+
+            /* ------------ EVENT LISTENERS ------------ */
+
+            // Toggle Desktop vs Mobile 390px
+            $("btn-desktop").addEventListener("click", () => {
+                $("viewport-wrapper").classList.remove("max-w-[390px]");
+                $("viewport-wrapper").classList.add("w-full");
+                $("btn-desktop").className = "rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-bold text-white transition";
+                $("btn-mobile").className = "rounded-lg px-3.5 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-100";
+            });
+
+            $("btn-mobile").addEventListener("click", () => {
+                $("viewport-wrapper").classList.remove("w-full");
+                $("viewport-wrapper").classList.add("max-w-[390px]");
+                $("btn-mobile").className = "rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-bold text-white transition";
+                $("btn-desktop").className = "rounded-lg px-3.5 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-100";
+            });
+
+            // Tombol Reload Browser Preview
+            $("btn-reload").addEventListener("click", () => {
+                if (activeProject.mode === "iframe" && activeProject.url) {
+                    $("live-frame").src = activeProject.url;
+                } else {
+                    selectProject(activeProject.id);
+                }
+            });
+
+            // Filter Kategori Katalog
+            document.querySelectorAll(".cat-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    activeCategory = btn.dataset.cat;
+                    document.querySelectorAll(".cat-btn").forEach((b) => {
+                        b.className = "cat-btn rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100";
+                    });
+                    btn.className = "cat-btn rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-sm";
+                    renderGrid();
+                });
+            });
+
+            // Inisialisasi Halaman
+            selectProject("ringkas-file");
+            renderGrid();
+        })();
+    </script>
+</body>
+
+</html>
